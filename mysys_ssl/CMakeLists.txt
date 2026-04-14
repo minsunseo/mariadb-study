@@ -36,6 +36,12 @@ SET(MYSYS_SSL_SOURCES
     my_crypt.cc
    )
 
+# Disable strict OpenSSL function-pointer cast warnings for mysys_ssl sources.
+# System OpenSSL 3 headers can trigger -Wcast-function-type-strict in clang.
+SET_SOURCE_FILES_PROPERTIES(
+    ${MYSYS_SSL_SOURCES}
+    PROPERTIES COMPILE_FLAGS "-Wno-cast-function-type-strict")
+
 # In order to get correct symbol visibility, these files
 # must be compiled with "-fvisibility=hidden"
 IF(WITH_SSL STREQUAL "bundled" AND HAVE_VISIBILITY_HIDDEN)
